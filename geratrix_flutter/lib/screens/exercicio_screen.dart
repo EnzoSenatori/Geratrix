@@ -11,12 +11,15 @@ import '../services/registro.dart';
 import '../widgets/caneleira_card.dart';
 import '../widgets/serie_tile.dart';
 
-// Prescrição definida pelo gestor; por enquanto fixa e em memória, com valores curtos para teste
-const _series = 2;
-const _reps = 10;
-const _admMin = 60.0;
-const _velMax = 150.0;
-const _descanso = 10;
+// Prescrição definida pelo gestor (D10), fixa no app por enquanto. Os valores padrão são
+// os da apresentação (sessão curta, descanso abaixo de 20 s); para trocar sem editar o
+// código, passe na hora de rodar ou de gerar o build, por exemplo:
+// --dart-define=SERIES=3 --dart-define=REPS=10 --dart-define=ADM_MIN=60 --dart-define=DESCANSO_S=60
+const _series = int.fromEnvironment('SERIES', defaultValue: 2);
+const _reps = int.fromEnvironment('REPS', defaultValue: 5);
+const _admMin = int.fromEnvironment('ADM_MIN', defaultValue: 50) * 1.0; // graus
+const _velMax = int.fromEnvironment('VEL_MAX', defaultValue: 180) * 1.0; // graus por segundo
+const _descanso = int.fromEnvironment('DESCANSO_S', defaultValue: 15); // segundos
 
 // Registro de exercício com a caneleira: envia a prescrição e acompanha as séries
 class ExercicioScreen extends StatefulWidget {
@@ -241,6 +244,7 @@ class _ExercicioScreenState extends State<ExercicioScreen> {
                     if (sessaoAtual?.concluida != true)
                       const ListTile(
                         title: Text('Aguardando resumo da caneleira...'),
+                        subtitle: Text('Aperte o botão da caneleira para começar cada série.'),
                       ),
                   ],
                 ),
